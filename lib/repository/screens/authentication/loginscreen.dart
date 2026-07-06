@@ -7,6 +7,7 @@ import 'package:expense_manager_app/repository/screens/home/homescreen.dart';
 import 'package:expense_manager_app/repository/widgets/uihelper.dart';
 import 'package:expense_manager_app/core/auth_service.dart';
 import 'package:dio/dio.dart';
+import 'package:expense_manager_app/repository/screens/bottomnav/bottomnavscreen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -46,7 +47,7 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (_) => HomeScreen(),
+          builder: (_) => BottomNavScreen(),
         ),
       );
     } on DioException catch (e) {

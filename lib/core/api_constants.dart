@@ -5,4 +5,5 @@ class ApiConstants{
   static const String register = "$baseUrl/register";
   static const String user = "$baseUrl/user";
   static const String logout = "$baseUrl/logout";
+  static const String categories = "$baseUrl/categories";
 }
