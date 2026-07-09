@@ -46,19 +46,6 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                 padding: const EdgeInsets.only(left: 20.0, right: 20.0, top: 16.0),
                 child: Row(
                   children: [
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        padding: EdgeInsets.all(8),
-                        backgroundColor: Colors.white,
-                      ),
-                      onPressed: (){
-                        Navigator.pop(context);
-                    }, 
-                      child: Icon(Icons.arrow_back, size: 20, color: Colors.black54),
-                    ),
                     Spacer(),
                     Text(
                       "Transactions",
@@ -106,6 +93,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                 child: Column(
                   children:[
                     Row(children: [
+                      Spacer(),
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
                           shape: RoundedRectangleBorder(
@@ -135,6 +123,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                           backgroundColor: Colors.white,
                         ),
                         onPressed: () {}, child: Uihelper.customText(text: "Expenses", size: 14, color: Colors.black54, fontweight: FontWeight.w600)),
+                        Spacer(),
                     ],)
                   ]
                 ),

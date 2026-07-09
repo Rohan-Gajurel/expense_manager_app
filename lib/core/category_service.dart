@@ -18,9 +18,6 @@ class CategoryService {
           : Options(headers: {'Authorization': 'Bearer $token'}),
     );
 
-    print("Status Code: ${response.statusCode}");
-    print("Response Data: ${response.data}");
-
     if (response.data is! List) {
       throw Exception('Unexpected response format while loading categories');
     }

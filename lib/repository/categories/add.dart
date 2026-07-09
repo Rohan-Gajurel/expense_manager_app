@@ -54,7 +54,7 @@ class _AddCategoryScreenState extends State<AddCategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Add Transaction")),
+      appBar: AppBar(title: const Text("Add Category")),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(
