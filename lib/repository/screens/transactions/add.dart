@@ -1,8 +1,10 @@
+import 'package:expense_manager_app/models/transaction.dart';
 import 'package:flutter/material.dart';
 import 'package:expense_manager_app/core/category_service.dart';
 import 'package:expense_manager_app/models/category.dart';
 import 'package:intl/intl.dart';
 import 'package:expense_manager_app/repository/categories/add.dart';
+import 'package:expense_manager_app/core/transaction_service.dart';
 
 class AddTransactionScreen extends StatefulWidget {
   const AddTransactionScreen({super.key});
@@ -15,9 +17,10 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   final _formKey = GlobalKey<FormState>();
 
   final CategoryService categoryService = CategoryService();
+  final TransactionService transactionService = TransactionService();
 
   final TextEditingController amountController = TextEditingController();
-  final TextEditingController descriptionController = TextEditingController();
+  final TextEditingController titleController = TextEditingController();
   final TextEditingController dateController = TextEditingController();
 
   List<Category> categories = [];
@@ -34,6 +37,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   Future<void> loadCategories() async {
     try {
       final response = await categoryService.getCategories();
+
+      if (!mounted) return;
 
       setState(() {
         categories = response;
@@ -66,12 +71,12 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   @override
   void dispose() {
     amountController.dispose();
-    descriptionController.dispose();
+    titleController.dispose();
     dateController.dispose();
     super.dispose();
   }
 
-  void submit() {
+  Future<void> submit() async {
     if (!_formKey.currentState!.validate()) return;
 
     if (selectedCategory == null) {
@@ -81,14 +86,67 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
       return;
     }
 
+    if (amountController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please enter a valid amount")),
+      );
+      return;
+    }
+
+    if(double.tryParse(amountController.text) == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please enter a valid amount")),
+      );
+      return;
+    }
+
+    if (dateController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please select a date")),
+      );
+      return;
+    }
+
+    if (titleController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please enter a title")),
+      );
+      return;
+    }
+
+    try {
+      // Assuming you have a TransactionService to handle transaction submission
+      await transactionService.addTransaction(
+        Transaction(
+          amount: double.parse(amountController.text),
+          title: titleController.text,
+          dateTime: DateTime.parse(dateController.text),
+          categoryId: selectedCategory!.id!,
+          category: selectedCategory!,
+        ),
+      );
+
+      setState(() {
+        selectedCategory = null;
+        amountController.clear();
+        titleController.clear();
+        dateController.clear();
+      });
+    } catch (e) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Failed to submit transaction: $e")));
+      return;
+    }
+
     print("Amount : ${amountController.text}");
-    print("Description : ${descriptionController.text}");
+    print("Title : ${titleController.text}");
     print("Date : ${dateController.text}");
-    print("Category : ${selectedCategory!.name}");
+    print("Category : ${selectedCategory?.name}");
 
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text("Ready to submit")));
+    ).showSnackBar(const SnackBar(content: Text(" Transaction submitted successfully")));
   }
 
   @override
@@ -106,6 +164,24 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const Text(
+                "Title",
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+
+              const SizedBox(height: 8),
+
+              TextFormField(
+                controller: titleController,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  hintText: "Enter title",
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+
               const Text(
                 "Amount",
                 style: TextStyle(fontWeight: FontWeight.bold),
@@ -154,24 +230,6 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
               const SizedBox(height: 20),
 
               const Text(
-                "Description",
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-
-              const SizedBox(height: 8),
-
-              TextFormField(
-                controller: descriptionController,
-                maxLines: 3,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  hintText: "Enter description",
-                ),
-              ),
-
-              const SizedBox(height: 20),
-
-              const Text(
                 "Category",
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
@@ -196,7 +254,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                         selected: selected,
                         onSelected: (_) {
                           setState(() {
-                            selectedCategory = category;
+                            selectedCategory = category.id == selectedCategory?.id ? null : category;
                           });
                         },
                       );
