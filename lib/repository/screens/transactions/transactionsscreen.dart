@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:expense_manager_app/core/auth_service.dart';
 import 'package:expense_manager_app/repository/widgets/uihelper.dart';
 import 'package:expense_manager_app/core/transaction_service.dart';
+import 'package:expense_manager_app/repository/widgets/screenheader.dart';
 
 class TransactionsScreen extends StatefulWidget {
   const TransactionsScreen({super.key});
@@ -90,34 +91,12 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
         child: ListView(
           padding: const EdgeInsets.only(bottom: 24),
           children: [
-            Padding(
-              padding: const EdgeInsets.only(
-                left: 20.0,
-                right: 20.0,
-                top: 16.0,
-              ),
-              child: Row(
-                children: [
-                  Spacer(),
-                  Text(
-                    "Transactions",
-                    style: TextStyle(
-                      fontSize: 25,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black87,
-                    ),
-                  ),
-                  Spacer(),
-                  IconButton(
-                    icon: Icon(Icons.menu_outlined, color: Colors.black54),
-                    onPressed: () {
-                      // Handle menu action
-                    },
-                  ),
-                ],
-              ),
+            ScreenHeader(
+              title: "Transactions",
+              onMenuPressed: () {
+                // Handle menu action
+              },
             ),
-            SizedBox(height: 20),
             // Search bar
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
@@ -276,7 +255,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                           ),
                         ),
                         subtitle: Text(
-                          transaction.date,
+                          transaction.category.name ?? "Unknown Category",
                           style: TextStyle(color: Colors.black54, fontSize: 13),
                         ),
                         trailing: Text(

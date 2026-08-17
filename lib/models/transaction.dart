@@ -8,7 +8,6 @@ class Transaction {
   final DateTime dateTime;
   final Category category;
 
-
   Transaction({
     this.id,
     required this.categoryId,
@@ -48,12 +47,10 @@ class Transaction {
 
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
       'category_id': categoryId,
       'title': title,
       'amount': amount,
-      'date': dateTime.toIso8601String(),
-      'category': category.toJson(),
+      'date': date, // Backend expects YYYY-MM-DD format, not ISO string
     };
   }
 }
